@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -36,7 +36,7 @@ jobs:
       # installed: the next step falls back to RELEASE_PLEASE_PAT and says so,
       # because a silent fallback is how a repository ends up believing it
       # uses the App when it never has.
-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         if: ${{ vars.RP_APP_ID != '' }}
         continue-on-error: true
@@ -57,6 +57,6 @@ jobs:
       # Manifest mode: release types and pre-1.0 behaviour live in
       # release-please-config.json and .release-please-manifest.json. Setting
       # release-type here would select single-package mode and bypass them.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
         with:
           token: ${{ steps.app-token.outputs.token || secrets.RELEASE_PLEASE_PAT }}
